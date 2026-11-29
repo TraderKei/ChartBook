@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS cb_raw_objects (owner TEXT NOT NULL, sha256 TEXT NOT NULL, byte_length INTEGER NOT NULL, PRIMARY KEY(owner,sha256));
+CREATE TABLE IF NOT EXISTS cb_raw_chunks (owner TEXT NOT NULL, sha256 TEXT NOT NULL, chunk_index INTEGER NOT NULL, bytes BLOB NOT NULL, PRIMARY KEY(owner,sha256,chunk_index), FOREIGN KEY(owner,sha256) REFERENCES cb_raw_objects(owner,sha256));
+CREATE TABLE IF NOT EXISTS cb_imports (owner TEXT NOT NULL, id TEXT NOT NULL, fingerprint TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(owner,id));
+CREATE TABLE IF NOT EXISTS cb_observations (owner TEXT NOT NULL, id TEXT NOT NULL, dataset_id TEXT NOT NULL, dataset_revision INTEGER NOT NULL, period TEXT NOT NULL, observed_at TEXT NOT NULL, revision INTEGER NOT NULL, raw_hash TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(owner,id), UNIQUE(owner,dataset_id,period,observed_at,revision), FOREIGN KEY(owner,dataset_id,dataset_revision) REFERENCES cb_datasets(owner,id,revision), FOREIGN KEY(owner,raw_hash) REFERENCES cb_raw_objects(owner,sha256));
+CREATE INDEX IF NOT EXISTS cb_observations_series ON cb_observations(owner,dataset_id,observed_at,revision);

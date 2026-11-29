@@ -1,0 +1,33 @@
+{
+  "name": "chartbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "chartbook": "node src/cli.js",
+    "dev": "node src/web/server.js",
+    "backup": "node scripts/backup.js",
+    "refresh:cds": "node scripts/refresh-cds.js",
+    "build:cloudflare": "node scripts/build-cloudflare.js",
+    "rehearse:d1": "node scripts/rehearse-d1.js",
+    "check:cloudflare": "node scripts/check-cloudflare.js",
+    "prepare:integration": "node scripts/prepare-integration.js",
+    "rehearse:integration": "node scripts/rehearse-integration.js"
+  },
+  "dependencies": {
+    "jose": "6.2.18"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260730.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.5",
+      "undici": "7.30.1"
+    }
+  }
+}

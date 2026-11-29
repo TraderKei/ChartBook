@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17233b">
+  <title>Chartbook · 나의 시장 관찰</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Chartbook 홈"><span class="brand-mark">▥</span>Chartbook<span class="brand-dot"></span></a>
+    <div class="workspace-label">나의 시장 관찰</div>
+    <nav aria-label="주 메뉴">
+      <button class="nav-main" id="overview-nav">▦ <span>전체 차트</span></button>
+      <button class="nav-main" id="home-nav">▦ <span>차트북</span></button>
+      <div class="section-label">카테고리 <button id="add-category" aria-label="카테고리 만들기">＋</button></div>
+      <div id="categories"></div>
+      <div class="nav-divider"></div>
+      <button class="nav-main" id="library-nav">▤ <span>데이터 라이브러리</span></button>
+      <button class="nav-main" id="history-nav">◷ <span>갱신 기록</span></button>
+      <button class="nav-main" id="archive-nav">▣ <span>보관한 카테고리</span></button>
+    </nav>
+    <div class="sidebar-footer"><span class="connection-dot"></span> 개인 작업 공간 <span>LOCAL</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>MARKET WORKSPACE</span><span id="today"></span></header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="refresh-results" aria-label="최근 수집 결과" hidden></section>
+    <section id="content" aria-busy="true"><p class="loading">차트북을 불러오는 중입니다.</p></section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-heading"><h2 id="modal-title"></h2><button id="close-modal" class="icon-button" aria-label="닫기">×</button></div>
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>
