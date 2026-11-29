@@ -1,0 +1,11 @@
+node_modules/
+.chartbook/
+.env
+.env.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.wrangler/
+wrangler.local.json
+.dev.vars*
+.cloudflare-local/
